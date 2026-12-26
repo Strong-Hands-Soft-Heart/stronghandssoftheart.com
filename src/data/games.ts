@@ -9,6 +9,12 @@ import cdxUndersea from '../assets/games/cdx-undersea.jpg';
 import rcxPad from '../assets/games/rescue-copter-x-1.webp';
 import rcxTown from '../assets/games/rescue-copter-x-2.webp';
 import rcxWinch from '../assets/games/rescue-copter-x-3.webp';
+import corFight from '../assets/games/chronicle-fight.webp';
+import corCamp from '../assets/games/chronicle-camp.webp';
+import corFerns from '../assets/games/chronicle-ferns.webp';
+import objectRoom from '../assets/games/object-room.webp';
+import objectBurning from '../assets/games/object-burning.webp';
+import objectNight from '../assets/games/object-night.webp';
 
 /**
  * The games SH&SH makes and publishes. Facts come from each game's own repository and
@@ -32,6 +38,8 @@ export interface Game {
   summaryEs: string;
   facts: string[];
   shots: Shot[];
+  /** A short, muted clip with a poster, played only when the reader presses play. */
+  video?: { src: string; poster: string; label: string };
   href?: string;
   linkLabel?: string;
 }
@@ -72,12 +80,44 @@ export const uplift: Game & { playHref: string; aboutHref: string } = {
 
 export const STORES = 'For the App Store, Steam and itch.io. No release date yet.';
 
+/**
+ * The Object is an art project, and its own rules say never to name what it is or call it
+ * a toy: describe what it does. The words below are from its README.
+ */
+export const theObject: Game = {
+  slug: 'the-object',
+  title: 'The Object',
+  status: 'Free',
+  where: 'In your browser · Also on itch.io',
+  summary:
+    'An art project. Something liquid, in a white room, in your browser. You can touch it. It remembers you between visits, and that memory lives in your browser and nowhere else. What it does is for you to find out.',
+  summaryEs:
+    'Un proyecto de arte. Algo líquido, en un cuarto blanco, en tu navegador. Lo puedes tocar. Te recuerda entre visitas, y esa memoria vive en tu navegador y en ningún otro sitio. Lo que hace te toca descubrirlo.',
+  facts: [
+    'Every shape is an equation and every sound is synthesized',
+    'Written in Rust, drawn by a single shader',
+  ],
+  shots: [
+    { src: objectRoom, alt: 'A shining, rainbow-filmed sphere resting in a white room.' },
+    {
+      src: objectBurning,
+      alt: 'Two dark spheres with glowing seams of light, a warm glow between them.',
+    },
+    {
+      src: objectNight,
+      alt: 'A clear bubble ringed by smaller bubbles against a night sky full of stars.',
+    },
+  ],
+  href: 'https://the-object.antoniwan.online/',
+  linkLabel: 'Touch It',
+};
+
 export const upcoming: Game[] = [
   {
     slug: 'cute-dragons-x',
     title: 'Cute Dragons X',
     status: 'In progress',
-    where: 'App Store, Steam, itch.io',
+    where: 'App Store, Steam, itch.io · No date yet',
     summary:
       'A cozy 3D dragon game for kids. Make your own little dragon, fly, hug, race, and build a home with your friends. No fighting and no losing.',
     summaryEs:
@@ -102,7 +142,7 @@ export const upcoming: Game[] = [
     slug: 'rescue-copter-x',
     title: 'Rescue Copter X',
     status: 'In progress',
-    where: 'App Store, Steam, itch.io',
+    where: 'App Store, Steam, itch.io · No date yet',
     summary:
       'An arcade helicopter rescue game. Winch people off roofs, hilltops, beaches and rafts, fly them home, put out fires, and spend your pay on a better copter. Lives saved is the score. The crew never carries weapons.',
     summaryEs:
@@ -124,6 +164,37 @@ export const upcoming: Game[] = [
       {
         src: rcxPad,
         alt: 'Rescue Copter X: the rescue helicopter on its pad by the hangar, the town and its clock tower behind.',
+      },
+    ],
+  },
+  {
+    slug: 'chronicle-of-remembrance',
+    title: 'Chronicle of Remembrance',
+    status: 'In progress',
+    where: 'Gamepad first · No date yet',
+    summary:
+      'A 3D action RPG. You are the Champion, in the Old Wood and the cave under it, against infected wolves, poachers and the dead. Built to be played on a gamepad.',
+    summaryEs:
+      'Un juego de acción y rol en 3D. Eres el Campeón, en el Bosque Viejo y la cueva debajo, contra lobos infectados, cazadores furtivos y los muertos. Hecho para jugarse con control.',
+    facts: ['Pre-alpha'],
+    video: {
+      src: '/media/chronicle-of-remembrance.mp4',
+      poster: '/media/chronicle-of-remembrance-poster.jpg',
+      label:
+        'Chronicle of Remembrance: the Champion fights wolves in the Old Wood, with sword swings, a dodge and a kill. 20 seconds, no sound.',
+    },
+    shots: [
+      {
+        src: corCamp,
+        alt: "Chronicle of Remembrance: the poachers' camp, with a hunter by the fire and his line of dialogue above him.",
+      },
+      {
+        src: corFerns,
+        alt: 'Chronicle of Remembrance: the Champion running through red ferns between giant trees.',
+      },
+      {
+        src: corFight,
+        alt: 'Chronicle of Remembrance: the Champion raises a sword over a wolf in the Old Wood, a red attack warning on the grass.',
       },
     ],
   },

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AiPractice from '../components/AiPractice.astro';
 import Ground from '../components/Ground.astro';
 import Button from '../components/Button.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -52,7 +53,9 @@ import { reading, selectedWork, services, steps, testimonials } from '../data/co
     </div>
   </section>
 
-  <section class="sh-section" id="network">
+  <AiPractice action={false} />
+
+  <section class="sh-section sh-section--alt" id="network">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
         <Eyebrow>The Network</Eyebrow>
@@ -67,7 +70,7 @@ import { reading, selectedWork, services, steps, testimonials } from '../data/co
     </div>
   </section>
 
-  <section class="sh-section sh-section--alt" id="approach">
+  <section class="sh-section" id="approach">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
         <Eyebrow>How I Work</Eyebrow>
@@ -85,7 +88,7 @@ import { reading, selectedWork, services, steps, testimonials } from '../data/co
     </div>
   </section>
 
-  <section class="sh-section" id="work">
+  <section class="sh-section sh-section--alt" id="work">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
         <Eyebrow>Selected Work</Eyebrow>
@@ -101,7 +104,7 @@ import { reading, selectedWork, services, steps, testimonials } from '../data/co
     </div>
   </section>
 
-  <section class="sh-section sh-section--alt" id="testimonials">
+  <section class="sh-section" id="testimonials">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
         <Eyebrow>Recommendations</Eyebrow>
@@ -116,7 +119,7 @@ import { reading, selectedWork, services, steps, testimonials } from '../data/co
     </div>
   </section>
 
-  <section class="sh-section" id="reading">
+  <section class="sh-section sh-section--alt" id="reading">
     <div class="sh-container sh-prose">
       <Eyebrow>Reading</Eyebrow>
       <h2 class="sh-h2" style="margin-top:var(--space-2)">

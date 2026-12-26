@@ -1,0 +1,39 @@
+---
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import { aiPractice } from '../data/consulting';
+
+/** AI and frontier models: what Antonio builds with them, as four plain points and one action. */
+interface Props {
+  alt?: boolean;
+  action?: boolean;
+}
+
+const { alt = false, action = true } = Astro.props;
+---
+
+<section class:list={['sh-section', { 'sh-section--alt': alt }]} id="ai">
+  <div class="sh-container">
+    <div class="sh-section__head sh-reveal">
+      <Eyebrow>{aiPractice.eyebrow}</Eyebrow>
+      <h2 class="sh-h2">{aiPractice.title}</h2>
+      <p class="sh-section__lead">{aiPractice.lead}</p>
+    </div>
+    <ol class="sh-points">
+      {aiPractice.points.map((point, index) => (
+        <li class="sh-points__item">
+          <span class="sh-points__num">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="sh-h3">{point.title}</h3>
+          <p>{point.body}</p>
+        </li>
+      ))}
+    </ol>
+    {action && (
+      <div class="sh-hero__actions">
+        <Button href="/consulting#contact" cta="ai-talk">
+          Tell Me What You Need
+        </Button>
+      </div>
+    )}
+  </div>
+</section>

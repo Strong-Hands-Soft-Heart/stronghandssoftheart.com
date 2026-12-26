@@ -2,6 +2,14 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.1.0] - 2026-12-26
+
+- Rebuild the home page's "What I make" table: every row has the same shape (icon, name, what it is, status badge), with aligned columns, and only rows with a page are links. Music is now a full row instead of a footnote.
+- Add Chronicle of Remembrance, the action RPG in pre-alpha, with stills and a 20-second clip from its trailer takes, and The Object, the art project free in the browser and on itch.io, with pictures from its itch.io page. They appear on Home and Games.
+- Add an AI and frontier models section, on Home and Consulting: every game and tool here is built with AI agents running frontier models from the major labs, and how that becomes the consulting work. No lab, model or tool is named.
+- `WorkRow` leads with the clip when there is one, so its poster isn't shown twice.
+- `/llms.txt` lists The Object, Chronicle of Remembrance and the AI section.
+
 ## [3.0.0] - 2026-12-26
 
 - Rebuild the site around what SH&SH makes and publishes now: games, free tools, books, soap and consulting. The navigation is Games, Tools, Books, Soap, Consulting, About.

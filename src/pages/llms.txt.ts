@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { BOOK_LICENSE, books } from '../data/books';
 import { services } from '../data/consulting';
-import { crafts, music } from '../data/crafts';
+import { crafts } from '../data/crafts';
+import { aiPractice } from '../data/consulting';
 import { network } from '../data/network';
 import { SITE } from '../config/site';
-import { STORES, uplift, upcoming } from '../data/games';
+import { theObject, uplift, upcoming } from '../data/games';
 import { tools } from '../data/tools';
 
 /** `/llms.txt` (https://llmstxt.org): the site for AI agents, built from the same data as the pages. */
@@ -18,7 +19,6 @@ export const GET: APIRoute = () => {
 ${SITE.name} (SH&SH) is ${SITE.founder}'s company: one person, in Florida, from Puerto Rico. Every status below uses one vocabulary: Available, Free, In progress, Planned (with a date), Paused, Retired.
 
 ${crafts.map((craft) => `- ${craft.title} (${craft.status}): ${craft.body}`).join('\n')}
-- ${music.title} (${music.status}): ${music.body}
 
 The company is one person with a wide network. When a project needs more than ${SITE.founder}, he brings in or introduces professionals he trusts in the areas where he is not the expert, in these fields: ${network.join(', ')}. When someone else does part of the work, he names them.
 
@@ -38,7 +38,14 @@ To get in touch, email ${SITE.email} or use the contact form at ${url('/contact'
 ## Games
 
 - [${uplift.title}](https://uplifttowergame.com/llms.txt) (${uplift.status}, free to play): ${uplift.summary}
-${upcoming.map((game) => `- ${game.title} (${game.status}): ${game.summary} ${STORES}${game.href ? ` Site: ${game.href}` : ''}`).join('\n')}
+- [${theObject.title}](${theObject.href}) (${theObject.status}; ${theObject.where}): ${theObject.summary}
+${upcoming.map((game) => `- ${game.title} (${game.status}; ${game.where}): ${game.summary}${game.href ? ` Site: ${game.href}` : ''}`).join('\n')}
+
+## ${aiPractice.eyebrow}
+
+${aiPractice.lead}
+
+${aiPractice.points.map((p) => `- ${p.title}: ${p.body}`).join('\n')}
 
 ## Tools
 

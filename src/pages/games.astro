@@ -5,31 +5,65 @@ import Eyebrow from '../components/Eyebrow.astro';
 import PageHead from '../components/PageHead.astro';
 import Showcase from '../components/Showcase.astro';
 import WorkRow from '../components/WorkRow.astro';
-import { STORES, upcoming } from '../data/games';
+import { STORES, theObject, upcoming } from '../data/games';
 ---
 
 <Base
   title="Games"
-  description="Games by Strong Hands, Soft Heart: Uplift, a cozy tower-building game free to play in the browser, and Cute Dragons X and Rescue Copter X, in progress for the App Store, Steam and itch.io."
+  description="Games by Strong Hands, Soft Heart: Uplift, a cozy tower-building game free to play in the browser, The Object, an art project in the browser; and, in progress, Cute Dragons X and Rescue Copter X for the App Store, Steam and itch.io, and Chronicle of Remembrance, an action RPG."
 >
   <PageHead
     eyebrow="Games"
     title="Games I Make"
-    lead="One you can play today, in the browser, and two on the way."
+    lead="Two you can play today in the browser, and three on the way."
   >
     <div class="sh-lang" lang="es">
-      <p>Uno que puedes jugar hoy en el navegador, y dos en camino.</p>
+      <p>Dos que puedes jugar hoy en el navegador, y tres en camino.</p>
     </div>
   </PageHead>
 
   <Showcase eyebrow="Play It Now" />
+
+  <section class="sh-section sh-section--alt" id="free">
+    <div class="sh-container">
+      <div class="sh-section__head sh-reveal">
+        <Eyebrow>Free in Your Browser</Eyebrow>
+        <h2 class="sh-h2">Also Free Today</h2>
+      </div>
+      <WorkRow
+        id={theObject.slug}
+        title={theObject.title}
+        status={theObject.status}
+        meta={theObject.where}
+        summary={theObject.summary}
+        summaryEs={theObject.summaryEs}
+        facts={theObject.facts}
+        shots={theObject.shots}
+      >
+        <Button href={theObject.href} arrow cta="game-the-object">
+          {theObject.linkLabel}
+        </Button>
+        <Button
+          variant="quiet"
+          href="https://antoniwan.itch.io/the-object"
+          arrow
+          cta="the-object-itch"
+        >
+          itch.io
+        </Button>
+      </WorkRow>
+    </div>
+  </section>
 
   <section class="sh-section" id="next">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
         <Eyebrow>In Progress</Eyebrow>
         <h2 class="sh-h2">Next Games</h2>
-        <p class="sh-section__lead">{STORES}</p>
+        <p class="sh-section__lead">
+          {STORES.replace('For the', 'Cute Dragons X and Rescue Copter X: for the')} Chronicle of
+          Remembrance has no platforms or date yet.
+        </p>
       </div>
       {upcoming.map((game, index) => (
         <WorkRow
@@ -41,6 +75,7 @@ import { STORES, upcoming } from '../data/games';
           summaryEs={game.summaryEs}
           facts={game.facts}
           shots={game.shots}
+          video={game.video}
           flip={index % 2 === 1}
         >
           {game.href && (

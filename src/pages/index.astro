@@ -12,8 +12,9 @@ import Showcase from '../components/Showcase.astro';
 import SignupForm from '../components/SignupForm.astro';
 import WorkRow from '../components/WorkRow.astro';
 import { books } from '../data/books';
-import { crafts, music } from '../data/crafts';
-import { STORES, upcoming } from '../data/games';
+import AiPractice from '../components/AiPractice.astro';
+import { crafts } from '../data/crafts';
+import { theObject, upcoming } from '../data/games';
 import { network, networkLead, networkRule } from '../data/network';
 import { tools } from '../data/tools';
 
@@ -40,11 +41,15 @@ const featuredTools = tools.filter((tool) => tool.slug === 'sky-first' || tool.s
   <section class="sh-section" id="games">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
-        <Eyebrow>Next Games</Eyebrow>
-        <h2 class="sh-h2">Two Games on the Way</h2>
-        <p class="sh-section__lead">{STORES}</p>
+        <Eyebrow>More Games</Eyebrow>
+        <h2 class="sh-h2">Three on the Way, One to Touch Now</h2>
+        <p class="sh-section__lead">
+          Cute Dragons X and Rescue Copter X are headed for the App Store, Steam and itch.io.
+          Chronicle of Remembrance is an action RPG in pre-alpha. The Object is free in your browser
+          today.
+        </p>
       </div>
-      {upcoming.map((game, index) => (
+      {[...upcoming, theObject].map((game, index) => (
         <WorkRow
           id={game.slug}
           title={game.title}
@@ -54,6 +59,7 @@ const featuredTools = tools.filter((tool) => tool.slug === 'sky-first' || tool.s
           summaryEs={game.summaryEs}
           facts={game.facts}
           shots={game.shots}
+          video={game.video}
           flip={index % 2 === 1}
         >
           {game.href && (
@@ -139,44 +145,56 @@ const featuredTools = tools.filter((tool) => tool.slug === 'sky-first' || tool.s
       <ul class="sh-index">
         {crafts.map((craft) => (
           <li class="sh-index__row">
-            <a
-              class="sh-index__link"
-              href={craft.href}
-              data-umami-event="cta"
-              data-umami-event-label={`index-${craft.title.toLowerCase()}`}
-            >
-              <span class="sh-index__name">{craft.title}</span>
-              <span class="sh-index__what">{craft.body}</span>
-              <span class="sh-index__status">{craft.status}</span>
-            </a>
+            {craft.href ? (
+              <a
+                class="sh-index__item"
+                href={craft.href}
+                data-umami-event="cta"
+                data-umami-event-label={`index-${craft.title.toLowerCase()}`}
+              >
+                <span class="sh-card__tile">
+                  <Icon name={craft.icon} size={20} />
+                </span>
+                <span class="sh-index__name">
+                  {craft.title}
+                  <span class="sh-index__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span class="sh-index__what">{craft.body}</span>
+                <span class="sh-index__status">
+                  <Badge>{craft.status}</Badge>
+                </span>
+              </a>
+            ) : (
+              <div class="sh-index__item">
+                <span class="sh-card__tile">
+                  <Icon name={craft.icon} size={20} />
+                </span>
+                <span class="sh-index__name">{craft.title}</span>
+                <span class="sh-index__what">{craft.body}</span>
+                <span class="sh-index__status">
+                  <Badge tone="quiet">{craft.status}</Badge>
+                </span>
+              </div>
+            )}
           </li>
         ))}
       </ul>
-      <p class="sh-status-row">
-        <span class="sh-card__tile">
-          <Icon name={music.icon} size={18} />
-        </span>
-        <strong style="color:var(--ink)">{music.title}</strong>
-        <Badge tone="quiet">{music.status}</Badge>
-        <span>{music.body}</span>
-      </p>
     </div>
   </section>
 
-  <section class="sh-section" id="network">
+  <AiPractice />
+
+  <section class="sh-section sh-section--alt" id="network">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
-        <Eyebrow>Consulting and the Network</Eyebrow>
+        <Eyebrow>The Network</Eyebrow>
         <h2 class="sh-h2">Professionals I Trust</h2>
         <p class="sh-section__lead">{networkLead}</p>
       </div>
       <NetworkGrid fields={network} />
       <p class="sh-network__rule">{networkRule}</p>
-      <div class="sh-hero__actions">
-        <Button variant="outline" href="/consulting#contact" cta="tell-me-network">
-          Tell Me What You Need
-        </Button>
-      </div>
     </div>
   </section>
 
