@@ -6,6 +6,9 @@ import upliftGarden from '../assets/games/uplift-people-garden.webp';
 import cdxMeadow from '../assets/games/cdx-fly-meadow.jpg';
 import cdxCastle from '../assets/games/cdx-fly-castle.jpg';
 import cdxUndersea from '../assets/games/cdx-undersea.jpg';
+import rcxPad from '../assets/games/rescue-copter-x-1.webp';
+import rcxTown from '../assets/games/rescue-copter-x-2.webp';
+import rcxWinch from '../assets/games/rescue-copter-x-3.webp';
 
 /**
  * The games SH&SH makes and publishes. Facts come from each game's own repository and
@@ -109,6 +112,19 @@ export const upcoming: Game[] = [
       'Three ways to fly: Relaxed, Standard or Realistic',
       'Floods, fires, storms and mudslides to answer',
     ],
-    shots: [],
+    shots: [
+      {
+        src: rcxWinch,
+        alt: 'Rescue Copter X: the orange helicopter hovers over open sea, winching a person up from a life raft, volcanic islands behind.',
+      },
+      {
+        src: rcxTown,
+        alt: 'Rescue Copter X in play: flying over the island town with a radio call from dispatch, a minimap, and fuel and hull gauges.',
+      },
+      {
+        src: rcxPad,
+        alt: 'Rescue Copter X: the rescue helicopter on its pad by the hangar, the town and its clock tower behind.',
+      },
+    ],
   },
 ];

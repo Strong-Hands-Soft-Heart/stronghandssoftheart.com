@@ -16,6 +16,7 @@ interface Props {
   summaryEs: string;
   facts?: string[];
   shots: ShotData[];
+  video?: { src: string; poster: string; label: string };
   flip?: boolean;
 }
 
@@ -28,6 +29,7 @@ const {
   summaryEs,
   facts = [],
   shots,
+  video,
   flip = false,
 } = Astro.props;
 const [first, ...rest] = shots;
@@ -48,6 +50,19 @@ const [first, ...rest] = shots;
           <Shot shot={shot} sizes="(min-width: 900px) 300px, 50vw" />
         ))}
       </div>
+    )}
+    {video && (
+      <figure class="sh-shot sh-shot--video">
+        <video
+          src={video.src}
+          poster={video.poster}
+          controls
+          muted
+          playsinline
+          preload="none"
+          aria-label={video.label}
+        />
+      </figure>
     )}
   </div>
   <div>

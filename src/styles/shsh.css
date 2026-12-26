@@ -265,7 +265,10 @@ a:hover { color: var(--ink); }
    Pictures are frames and screenshots of the work itself, framed by a rule, never a shadow. */
 .sh-shot { margin: 0; border: 1px solid var(--rule); border-radius: var(--radius-md); overflow: hidden; background: var(--paper-2); }
 .sh-shot img { width: 100%; height: 100%; object-fit: cover; }
-.sh-shot--contain img { object-fit: contain; }
+/* A picture whose shape matters (a window, a phone) keeps its own proportions. */
+.sh-work__media .sh-shot--contain, .sh-shots .sh-shot--contain { aspect-ratio: auto; align-self: start; }
+.sh-shot--contain img { height: auto; object-fit: contain; }
+.sh-shot--video video { display: block; width: 100%; height: auto; background: var(--deep); }
 .sh-deep .sh-shot { border-color: color-mix(in srgb, var(--on-deep) 24%, transparent); }
 .sh-shots { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: var(--space-6); }
 .sh-shots .sh-shot { aspect-ratio: 16 / 9; }
@@ -293,7 +296,7 @@ a:hover { color: var(--ink); }
 .sh-work:first-of-type { border-top: 0; padding-top: 0; }
 .sh-work__media { display: grid; gap: var(--space-3); }
 .sh-work__media .sh-shot:first-child { aspect-ratio: 16 / 10; }
-.sh-work__thumbs { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sh-work__thumbs { align-items: start; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sh-work__thumbs .sh-shot { aspect-ratio: 16 / 10; }
 .sh-work__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .sh-work__title { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }

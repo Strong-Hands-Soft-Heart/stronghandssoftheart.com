@@ -5,6 +5,11 @@ import skyLake from '../assets/tools/skyfirst-lake.jpg';
 import skyDusk from '../assets/tools/skyfirst-dusk.jpg';
 import keysWait from '../assets/tools/keyswizard-wait.webp';
 import peakHold from '../assets/tools/peakhold-light.webp';
+import fermataLibrary from '../assets/tools/fermata-1.webp';
+import fermataTab from '../assets/tools/fermata-2.webp';
+import fermataTuner from '../assets/tools/fermata-4.webp';
+import jamSetUp from '../assets/tools/jam-buddy-x-2.webp';
+import jamMetal from '../assets/tools/jam-buddy-x-3.webp';
 
 /**
  * Free and open-source tools, and the apps on the way. Facts come from each tool's own
@@ -21,6 +26,8 @@ export interface Tool {
   summary: string;
   summaryEs: string;
   shots: Shot[];
+  /** A short, muted clip with a poster, played only when the reader presses play. */
+  video?: { src: string; poster: string; label: string };
   href?: string;
   linkLabel?: string;
   source?: string;
@@ -62,7 +69,52 @@ export const tools: Tool[] = [
       'Practise songs on piano or guitar. Fermata reads your own song library, shows your part as falling notes, notation or tab, and listens to a MIDI keyboard or a guitar. In Wait mode the song holds until you play the right notes. Your songs never leave the Mac.',
     summaryEs:
       'Practica canciones en piano o guitarra. Fermata lee tu propia biblioteca de canciones, te enseña tu parte como notas que caen, partitura o tablatura, y escucha un teclado MIDI o una guitarra. En el modo Esperar, la canción se detiene hasta que toques las notas correctas. Tus canciones nunca salen de la Mac.',
-    shots: [],
+    shots: [
+      {
+        src: fermataLibrary,
+        alt: 'The Fermata library in dark mode: songs with tempo, length, last played and best speed, and a card to go on from bars 9 to 10 at 80%.',
+        contain: true,
+      },
+      {
+        src: fermataTab,
+        alt: 'Fermata tab view during practice: two bars looped, the current note circled in orange.',
+        contain: true,
+      },
+      {
+        src: fermataTuner,
+        alt: 'The Fermata tuner showing the A string in tune, with a cents meter and a button for each string.',
+        contain: true,
+      },
+    ],
+  },
+  {
+    slug: 'jam-buddy-x',
+    icon: 'music',
+    title: 'Jam Buddy X',
+    status: 'In progress',
+    meta: 'Not available yet',
+    summary:
+      'A jamming buddy for when I play guitar or piano. For now it is a drummer that follows along: pick a song form, a beat and a kit, and it plays the parts with you and fills into the next one.',
+    summaryEs:
+      'Un compañero para jammear cuando toco guitarra o piano. Por ahora es un baterista que te sigue: escoge la forma de la canción, el ritmo y la batería, y toca las partes contigo y hace el fill hacia la próxima.',
+    shots: [
+      {
+        src: jamMetal,
+        alt: 'Jam Buddy X in a metal song: beat 4 of the toms part, with gallop coming next.',
+        contain: true,
+      },
+      {
+        src: jamSetUp,
+        alt: 'The Jam Buddy X set-up sheet: song forms, twelve beat families, kits, fills and feel.',
+        contain: true,
+      },
+    ],
+    video: {
+      src: '/media/jam-buddy-x.mp4',
+      poster: '/media/jam-buddy-x-poster.jpg',
+      label:
+        'Jam Buddy X walking through a song: the beat counter ticks through the intro and fills into the verse. 20 seconds, no sound.',
+    },
   },
   {
     slug: 'keys-wizard',
