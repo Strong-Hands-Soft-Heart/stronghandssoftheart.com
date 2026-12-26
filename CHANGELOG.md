@@ -2,6 +2,10 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.1.4] - 2026-12-26
+
+- Re-render the Chronicle of Remembrance trailer and stills offline with Godot's Movie Maker, so every frame is a real game frame; the old takes moved at about 5 to 10 frames a second.
+
 ## [3.1.3] - 2026-12-26
 
 - Replace the Chronicle of Remembrance clip with a 45-second trailer cut from four new takes (night in the Old Wood, golden hour, choosing your Champion, the horde in the cave), and its thumbnails with the cave horde and the golden-hour camp. Footage recorded on Razor from the game's own trailer takes and New Game screen. The lead video now fills its frame.

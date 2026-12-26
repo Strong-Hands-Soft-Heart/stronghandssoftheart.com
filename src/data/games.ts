@@ -181,16 +181,16 @@ export const upcoming: Game[] = [
       src: '/media/chronicle-of-remembrance.mp4',
       poster: '/media/chronicle-of-remembrance-poster.jpg',
       label:
-        'Chronicle of Remembrance trailer: a lone campfire found through the fog at night, a camp in amber haze, choosing a man or a woman as your Champion, a fight among giant trees, then the Champion ringed by the dead in a cave, cutting through them with a spinning greatsword. 45 seconds, no sound.',
+        'Chronicle of Remembrance trailer: a lone fire found through the night fog, the New Game choice of Champion, golden hour in the Old Wood, a greatsword fight, then the Champion swarmed by the dead in a cave until "Taken by the dead". 35 seconds, no sound.',
     },
     shots: [
       {
         src: corHorde,
-        alt: "Chronicle of Remembrance: the Champion's greatsword sweeps through a crowd of the dead in a cave, damage numbers flying.",
+        alt: "Chronicle of Remembrance: the Champion's greatsword spinning through a crowd of the dead in a dark cave, damage numbers flying.",
       },
       {
         src: corGolden,
-        alt: 'Chronicle of Remembrance: the Champion standing by a campfire in amber light.',
+        alt: 'Chronicle of Remembrance: the camp in amber haze among giant trees, a lantern glowing.',
       },
       {
         src: corFight,
