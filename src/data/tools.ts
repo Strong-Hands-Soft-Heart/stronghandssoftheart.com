@@ -55,7 +55,7 @@ export const tools: Tool[] = [
         alt: 'An evening glow over a lake, painted in Sky First, the second guided painting.',
       },
     ],
-    href: 'https://wet-on-wet-studio.vercel.app',
+    href: 'https://wet-on-wet-studio.stronghandssoftheart.com',
     linkLabel: 'Open Sky First',
     source: 'https://github.com/antoniwan/wet-on-wet-studio',
   },
