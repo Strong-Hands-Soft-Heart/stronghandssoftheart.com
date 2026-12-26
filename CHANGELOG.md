@@ -2,6 +2,10 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.1.3] - 2026-12-26
+
+- Replace the Chronicle of Remembrance clip with a night scene in the Old Wood (fog, a lone fire, the Champion, a howl), and its thumbnails with the cave horde and the golden-hour camp. Footage recorded on Razor from the game's own trailer takes.
+
 ## [3.1.2] - 2026-12-26
 
 - Link Sky First Oil Painting at its canonical address, https://sfop.stronghandssoftheart.com (the wet-on-wet-studio address redirects there), on Tools, Home and in `/llms.txt`.
