@@ -8,6 +8,7 @@ Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioni
 - Add Chronicle of Remembrance, the action RPG in pre-alpha, with stills and a 20-second clip from its trailer takes, and The Object, the art project free in the browser and on itch.io, with pictures from its itch.io page. They appear on Home and Games.
 - Add an AI and frontier models section, on Home and Consulting: every game and tool here is built with AI agents running frontier models from the major labs, and how that becomes the consulting work. No lab, model or tool is named.
 - `WorkRow` leads with the clip when there is one, so its poster isn't shown twice.
+- No horizontal rules: the divider lines between sections, work rows, points, the page head and the footer are gone; spacing and white cards on grey do the separating now.
 - `/llms.txt` lists The Object, Chronicle of Remembrance and the AI section.
 
 ## [3.0.0] - 2026-12-26
