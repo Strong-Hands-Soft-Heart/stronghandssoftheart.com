@@ -25,7 +25,7 @@ export const crafts: Craft[] = [
     icon: 'wrench',
     title: 'Tools',
     status: 'Free',
-    body: 'Sky First, an oil painting simulator; Keys Wizard and Peak Hold. Free and open source. Fermata, a Mac app for practising songs, is in progress.',
+    body: 'Sky First Oil Painting, an oil painting simulator; Keys Wizard and Peak Hold. Free and open source. Fermata, a Mac app for practising songs, is in progress.',
     href: '/tools',
   },
   {

@@ -30,7 +30,7 @@ export const tools: Tool[] = [
   {
     slug: 'sky-first',
     icon: 'paintbrush',
-    title: 'Sky First',
+    title: 'Sky First Oil Painting',
     status: 'Free',
     meta: 'In the browser · Open source (MIT)',
     summary:

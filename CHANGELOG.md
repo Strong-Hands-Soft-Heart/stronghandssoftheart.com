@@ -7,7 +7,7 @@ Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioni
 - Rebuild the site around what SH&SH makes and publishes now: games, free tools, books, soap and consulting. The navigation is Games, Tools, Books, Soap, Consulting, About.
 - New home page: Uplift leads on the deep surface with its own pictures, then the two games on the way, the tools, the books, a table of everything with its status, the network, and the soap sign-up.
 - Add a Games page: Uplift (free to play in the browser while in playtest), and Cute Dragons X and Rescue Copter X, in progress for the App Store, Steam and itch.io, with no release date yet.
-- Add a Tools page: Sky First, Keys Wizard and Peak Hold (free, open source, MIT), and Fermata (coming to the Mac, no date yet).
+- Add a Tools page: Sky First Oil Painting, Keys Wizard and Peak Hold (free, open source, MIT), and Fermata (coming to the Mac, no date yet).
 - Pictures on both pages are frames and screenshots of the games and tools themselves. New components: `Shot`, `WorkRow`, `Showcase`; new styles for the showcase, work rows, facts and the index; three Lucide icons (`gamepad-2`, `paintbrush`, `music`).
 - Remove Notes from the site: the page, the home section, the nav and footer links, and llms.txt. `/notes` redirects (temporarily) to notes.antoniwan.online. Consulting's selected work lists Uplift in its place.
 - Soap is now planned for early 2027 (was late 2026), on Home, Soap, Contact and llms.txt.
