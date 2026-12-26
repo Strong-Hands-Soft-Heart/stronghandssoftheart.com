@@ -267,7 +267,7 @@ a:hover { color: var(--ink); }
 /* A picture whose shape matters (a window, a phone) keeps its own proportions. */
 .sh-work__media .sh-shot--contain, .sh-shots .sh-shot--contain { aspect-ratio: auto; align-self: start; }
 .sh-shot--contain img { height: auto; object-fit: contain; }
-.sh-shot--video video { display: block; width: 100%; height: auto; background: var(--deep); }
+.sh-shot--video video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--deep); }
 .sh-deep .sh-shot { border-color: color-mix(in srgb, var(--on-deep) 24%, transparent); }
 .sh-shots { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: var(--space-6); }
 .sh-shots .sh-shot { aspect-ratio: 16 / 9; }

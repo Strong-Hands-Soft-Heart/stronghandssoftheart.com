@@ -10,8 +10,8 @@ import rcxPad from '../assets/games/rescue-copter-x-1.webp';
 import rcxTown from '../assets/games/rescue-copter-x-2.webp';
 import rcxWinch from '../assets/games/rescue-copter-x-3.webp';
 import corFight from '../assets/games/chronicle-fight.webp';
-import corCamp from '../assets/games/chronicle-camp.webp';
-import corFerns from '../assets/games/chronicle-ferns.webp';
+import corGolden from '../assets/games/chronicle-golden.webp';
+import corHorde from '../assets/games/chronicle-horde.webp';
 import objectRoom from '../assets/games/object-room.webp';
 import objectBurning from '../assets/games/object-burning.webp';
 import objectNight from '../assets/games/object-night.webp';
@@ -181,16 +181,16 @@ export const upcoming: Game[] = [
       src: '/media/chronicle-of-remembrance.mp4',
       poster: '/media/chronicle-of-remembrance-poster.jpg',
       label:
-        'Chronicle of Remembrance: the Champion fights wolves in the Old Wood, with sword swings, a dodge and a kill. 20 seconds, no sound.',
+        'Chronicle of Remembrance trailer: a lone campfire found through the fog at night, a camp in amber haze, choosing a man or a woman as your Champion, a fight among giant trees, then the Champion ringed by the dead in a cave, cutting through them with a spinning greatsword. 45 seconds, no sound.',
     },
     shots: [
       {
-        src: corCamp,
-        alt: "Chronicle of Remembrance: the poachers' camp, with a hunter by the fire and his line of dialogue above him.",
+        src: corHorde,
+        alt: "Chronicle of Remembrance: the Champion's greatsword sweeps through a crowd of the dead in a cave, damage numbers flying.",
       },
       {
-        src: corFerns,
-        alt: 'Chronicle of Remembrance: the Champion running through red ferns between giant trees.',
+        src: corGolden,
+        alt: 'Chronicle of Remembrance: the Champion standing by a campfire in amber light.',
       },
       {
         src: corFight,
