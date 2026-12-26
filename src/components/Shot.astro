@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { Shot } from '../data/games';
+
+/** A frame or screenshot of the work itself, inside a hairline frame. Never a render or stock. */
+interface Props {
+  shot: Shot;
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { shot, sizes = '(min-width: 900px) 600px, 100vw', eager = false } = Astro.props;
+---
+
+<figure class:list={['sh-shot', { 'sh-shot--contain': shot.contain }]}>
+  <Image
+    src={shot.src}
+    alt={shot.alt}
+    widths={[480, 800, 1280]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+  />
+</figure>

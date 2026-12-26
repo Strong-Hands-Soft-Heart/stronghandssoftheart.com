@@ -1,0 +1,56 @@
+---
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import Shot from './Shot.astro';
+import { uplift } from '../data/games';
+
+/** Uplift, the game people play today, on the deep surface with its picture large. */
+interface Props {
+  eyebrow?: string;
+  heading?: 'h1' | 'h2';
+}
+
+const { eyebrow = 'Playing Now', heading = 'h2' } = Astro.props;
+const Heading = heading;
+const [hero, ...rest] = uplift.shots;
+---
+
+<section class="sh-showcase sh-deep" id="uplift">
+  <div class="sh-container">
+    <div class="sh-showcase__grid">
+      <div>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Heading class="sh-showcase__title">
+          Uplift<em>.</em>
+        </Heading>
+        <p class="sh-showcase__lead">{uplift.summary}</p>
+        <p class="sh-showcase__es" lang="es">
+          {uplift.summaryEs}
+        </p>
+        <ul class="sh-facts">
+          {uplift.facts.map((fact) => (
+            <li>{fact}</li>
+          ))}
+        </ul>
+        <div class="sh-hero__actions">
+          <Button href={uplift.playHref} arrow cta="uplift-play">
+            Play Uplift
+          </Button>
+          <Button variant="outline" href={uplift.aboutHref} arrow cta="uplift-about">
+            About the Game
+          </Button>
+        </div>
+      </div>
+      {hero && (
+        <div class="sh-showcase__hero">
+          <Shot shot={hero} sizes="(min-width: 960px) 640px, 100vw" eager />
+        </div>
+      )}
+    </div>
+    <div class="sh-shots">
+      {rest.map((shot) => (
+        <Shot shot={shot} sizes="(min-width: 900px) 340px, 100vw" />
+      ))}
+    </div>
+  </div>
+</section>

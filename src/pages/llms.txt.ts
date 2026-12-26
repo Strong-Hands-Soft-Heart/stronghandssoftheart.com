@@ -3,7 +3,9 @@ import { BOOK_LICENSE, books } from '../data/books';
 import { services } from '../data/consulting';
 import { crafts, music } from '../data/crafts';
 import { network } from '../data/network';
-import { NOTES_URL, SITE } from '../config/site';
+import { SITE } from '../config/site';
+import { STORES, uplift, upcoming } from '../data/games';
+import { tools } from '../data/tools';
 
 /** `/llms.txt` (https://llmstxt.org): the site for AI agents, built from the same data as the pages. */
 export const GET: APIRoute = () => {
@@ -11,7 +13,7 @@ export const GET: APIRoute = () => {
 
   const body = `# ${SITE.legalName}
 
-> Soap, books and software, made by one person in Florida: ${SITE.founder}.
+> Games, tools and books, made by one person in Florida: ${SITE.founder}.
 
 ${SITE.name} (SH&SH) is ${SITE.founder}'s company: one person, in Florida, from Puerto Rico. Every status below uses one vocabulary: Available, Free, In progress, Planned (with a date), Paused, Retired.
 
@@ -25,12 +27,22 @@ To get in touch, email ${SITE.email} or use the contact form at ${url('/contact'
 ## Site
 
 - [Home](${url('/')}): what SH&SH makes and the status of each
-- [Cold-Process Soap](${url('/soap')}): the first product, and the sign-up for launch news
+- [Games](${url('/games')}): Uplift, free to play in the browser, and the games in progress
+- [Tools](${url('/tools')}): free, open-source tools, and the apps in progress
 - [Children's Books](${url('/books')}): two free bilingual picture books
-- [Notes](${url('/notes')}): the founder's own writing, which is his and not the company's, with the latest essays
+- [Cold-Process Soap](${url('/soap')}): planned for early 2027, and the sign-up for launch news
 - [AI and Engineering Consulting](${url('/consulting')}): ${services.map((s) => s.title).join('; ')}; and the contact form
 - [About](${url('/about')}): who is behind the company, and its values
 - [Contact](${url('/contact')}): email, the contact form, and what to write about
+
+## Games
+
+- [${uplift.title}](https://uplifttowergame.com/llms.txt) (${uplift.status}, free to play): ${uplift.summary}
+${upcoming.map((game) => `- ${game.title} (${game.status}): ${game.summary} ${STORES}${game.href ? ` Site: ${game.href}` : ''}`).join('\n')}
+
+## Tools
+
+${tools.map((tool) => `- ${tool.title} (${tool.status}; ${tool.meta}): ${tool.summary}${tool.href ? ` Open: ${tool.href}.` : ''}${tool.source ? ` Source: ${tool.source}.` : ''}`).join('\n')}
 
 ## Books
 
@@ -40,8 +52,6 @@ ${BOOK_LICENSE}
 
 ## Related
 
-- [Notes](${NOTES_URL}/llms.txt): every essay, with a markdown copy of each
-- [Uplift](https://uplifttowergame.com/llms.txt): the tower-building game, in progress
 - [Projects](${SITE.founderUrl}/projects): the founder's own projects, including Lifesworn (https://lifesworn.com/llms.txt), his action RPG, which the company does not publish
 - [${SITE.founder}](${SITE.founderUrl}/llms.txt): the founder's own site
 

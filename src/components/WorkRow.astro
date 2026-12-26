@@ -1,0 +1,74 @@
+---
+import Badge from './Badge.astro';
+import Shot from './Shot.astro';
+import type { Shot as ShotData } from '../data/games';
+
+/**
+ * One game or tool: its pictures beside its words, in English and Spanish. With no picture
+ * yet, the title stands in its place on paper-2. Actions go in the slot.
+ */
+interface Props {
+  id: string;
+  title: string;
+  status: string;
+  meta?: string;
+  summary: string;
+  summaryEs: string;
+  facts?: string[];
+  shots: ShotData[];
+  flip?: boolean;
+}
+
+const {
+  id,
+  title,
+  status,
+  meta,
+  summary,
+  summaryEs,
+  facts = [],
+  shots,
+  flip = false,
+} = Astro.props;
+const [first, ...rest] = shots;
+---
+
+<article class:list={['sh-work', 'sh-reveal', { 'sh-work--flip': flip }]} id={id}>
+  <div class="sh-work__media">
+    {first ? (
+      <Shot shot={first} />
+    ) : (
+      <div class="sh-work__blank" aria-hidden="true">
+        {title}
+      </div>
+    )}
+    {rest.length > 0 && (
+      <div class="sh-work__thumbs">
+        {rest.slice(0, 2).map((shot) => (
+          <Shot shot={shot} sizes="(min-width: 900px) 300px, 50vw" />
+        ))}
+      </div>
+    )}
+  </div>
+  <div>
+    <div class="sh-work__badges">
+      <Badge>{status}</Badge>
+    </div>
+    <h3 class="sh-work__title">{title}</h3>
+    {meta && <p class="sh-work__meta">{meta}</p>}
+    <p class="sh-work__text">{summary}</p>
+    <p class="sh-work__text" lang="es">
+      {summaryEs}
+    </p>
+    {facts.length > 0 && (
+      <ul class="sh-facts">
+        {facts.map((fact) => (
+          <li>{fact}</li>
+        ))}
+      </ul>
+    )}
+    <div class="sh-work__actions">
+      <slot />
+    </div>
+  </div>
+</article>

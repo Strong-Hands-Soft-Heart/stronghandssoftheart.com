@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import PageHead from '../components/PageHead.astro';
+import WorkRow from '../components/WorkRow.astro';
+import { tools } from '../data/tools';
+---
+
+<Base
+  title="Tools"
+  description="Free, open-source tools by Strong Hands, Soft Heart: Sky First, an oil painting simulator; Keys Wizard; Peak Hold, a decibel meter. And Fermata, a Mac app for practising songs, in progress."
+>
+  <PageHead
+    eyebrow="Tools"
+    title="Tools, Free and Open"
+    lead="Things I built because I needed them. The free ones are open source under the MIT license: use them, read the code, change it."
+  >
+    <div class="sh-lang" lang="es">
+      <p>
+        Cosas que hice porque las necesitaba. Las gratis son de código abierto, con licencia MIT:
+        úsalas, lee el código, cámbialo.
+      </p>
+    </div>
+  </PageHead>
+
+  <section class="sh-section">
+    <div class="sh-container">
+      {tools.map((tool, index) => (
+        <WorkRow
+          id={tool.slug}
+          title={tool.title}
+          status={tool.status}
+          meta={tool.meta}
+          summary={tool.summary}
+          summaryEs={tool.summaryEs}
+          shots={tool.shots}
+          flip={index % 2 === 1}
+        >
+          {tool.href && (
+            <Button variant="outline" href={tool.href} arrow cta={`tool-${tool.slug}`}>
+              {tool.linkLabel}
+            </Button>
+          )}
+          {tool.source && (
+            <Button variant="quiet" href={tool.source} arrow cta={`tool-source-${tool.slug}`}>
+              Source
+            </Button>
+          )}
+        </WorkRow>
+      ))}
+    </div>
+  </section>
+</Base>

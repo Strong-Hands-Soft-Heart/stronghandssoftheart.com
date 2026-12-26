@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, lang = 'en', robots } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: soap, books and software`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: games, tools and books`;
 const cleanPath = servedPath(Astro.url.pathname);
 const canonical = new URL(cleanPath, SITE.url).href;
 const ogImage = new URL('/og.png', SITE.url).href;
