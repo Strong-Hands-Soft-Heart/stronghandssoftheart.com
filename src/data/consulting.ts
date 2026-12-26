@@ -118,3 +118,31 @@ export const selectedWork = [
     body: 'Code, repositories, and open contributions.',
   },
 ];
+
+/**
+ * AI and frontier models, in Antonio's terms (December 26, 2026): the games and tools are
+ * how he tries the newest models and pushes them. Name no lab, model or tool on the site.
+ */
+export const aiPractice = {
+  eyebrow: 'AI and Frontier Models',
+  title: 'I Build With Frontier Models Every Day',
+  lead: 'Every game and tool on this site was built with AI agents running frontier models from the major labs, while I make the calls. I build real things to find out what each new model can carry, where it breaks, and how to keep the work honest. That is the experience I bring to your team.',
+  points: [
+    {
+      title: 'Real Work, Not Demos',
+      body: 'Games, apps and sites that people use, built and kept running with AI agents that write, test and review the code.',
+    },
+    {
+      title: 'Each New Model, Tried',
+      body: 'When a frontier model ships, I put it on the same real work and see what changed: what it can now carry, and where it still breaks.',
+    },
+    {
+      title: 'Guardrails That Hold',
+      body: 'Tests, reviews and checks that catch what a model gets wrong before anyone else sees it.',
+    },
+    {
+      title: 'Teams That Work This Way',
+      body: 'I help teams set up the same practice: where agents help, where people decide, and how to tell the two apart.',
+    },
+  ],
+};

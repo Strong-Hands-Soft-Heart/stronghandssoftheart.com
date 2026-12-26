@@ -32,26 +32,13 @@ const {
   video,
   flip = false,
 } = Astro.props;
-const [first, ...rest] = shots;
+// A clip, when there is one, leads; its poster is a frame of its own, so the pictures follow it.
+const [first, ...rest] = video ? [undefined, ...shots] : shots;
 ---
 
 <article class:list={['sh-work', 'sh-reveal', { 'sh-work--flip': flip }]} id={id}>
   <div class="sh-work__media">
-    {first ? (
-      <Shot shot={first} />
-    ) : (
-      <div class="sh-work__blank" aria-hidden="true">
-        {title}
-      </div>
-    )}
-    {rest.length > 0 && (
-      <div class="sh-work__thumbs">
-        {rest.slice(0, 2).map((shot) => (
-          <Shot shot={shot} sizes="(min-width: 900px) 300px, 50vw" />
-        ))}
-      </div>
-    )}
-    {video && (
+    {video ? (
       <figure class="sh-shot sh-shot--video">
         <video
           src={video.src}
@@ -63,6 +50,19 @@ const [first, ...rest] = shots;
           aria-label={video.label}
         />
       </figure>
+    ) : first ? (
+      <Shot shot={first} />
+    ) : (
+      <div class="sh-work__blank" aria-hidden="true">
+        {title}
+      </div>
+    )}
+    {rest.length > 0 && (
+      <div class="sh-work__thumbs">
+        {rest
+          .slice(0, 2)
+          .map((shot) => shot && <Shot shot={shot} sizes="(min-width: 900px) 300px, 50vw" />)}
+      </div>
     )}
   </div>
   <div>

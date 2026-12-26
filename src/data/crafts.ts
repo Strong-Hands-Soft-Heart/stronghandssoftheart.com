@@ -10,22 +10,23 @@ export interface Craft {
   title: string;
   status: string;
   body: string;
-  href: string;
+  /** A line of work with no page of its own has no link. */
+  href?: string;
 }
 
 export const crafts: Craft[] = [
   {
     icon: 'gamepad-2',
     title: 'Games',
-    status: 'In progress',
-    body: 'Uplift, a tower-building game you can play in the browser today. Cute Dragons X and Rescue Copter X are in progress for the App Store, Steam and itch.io.',
+    status: 'Free and in progress',
+    body: 'Uplift and The Object, free to play in the browser today. Cute Dragons X, Rescue Copter X and Chronicle of Remembrance are in progress.',
     href: '/games',
   },
   {
     icon: 'wrench',
     title: 'Tools',
-    status: 'Free',
-    body: 'Sky First Oil Painting, for practising landscapes in the browser; Keys Wizard and Peak Hold, free and open source. Fermata, a Mac app for practising songs, and Jam Buddy X, a drummer that plays along, are in progress.',
+    status: 'Free and in progress',
+    body: 'Sky First Oil Painting, Keys Wizard and Peak Hold, free and open source. Fermata and Jam Buddy X are in progress.',
     href: '/tools',
   },
   {
@@ -34,6 +35,12 @@ export const crafts: Craft[] = [
     status: 'Free',
     body: 'Two short picture books, free to read in English and Spanish.',
     href: '/books',
+  },
+  {
+    icon: 'headphones',
+    title: 'Music',
+    status: 'In progress',
+    body: 'Metal albums, recorded with friends; I play guitar. Nothing is released yet. When I practise, Jam Buddy X plays the drums.',
   },
   {
     icon: 'beaker',
@@ -46,15 +53,7 @@ export const crafts: Craft[] = [
     icon: 'code',
     title: 'Consulting',
     status: 'Available',
-    body: 'Architecture, AI enablement, hands-on engineering and advisory. When a project needs more than me, I bring in people I know.',
+    body: 'AI enablement, architecture, hands-on engineering and advisory, with frontier models in the work every day.',
     href: '/consulting',
   },
 ];
-
-/** Music gets one quiet line, not a row. */
-export const music = {
-  icon: 'headphones' as IconName,
-  title: 'Music',
-  status: 'In progress',
-  body: 'I record metal albums with friends. Nothing is released here yet.',
-};

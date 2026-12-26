@@ -89,7 +89,7 @@ a:hover { color: var(--ink); }
 .sh-card .sh-btn--quiet { margin-top: auto; font-size: 15px; }
 
 /* ---------- SiteHeader ---------- */
-.sh-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.sh-header { background: var(--paper); }
 .sh-header__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-6); min-height: var(--space-12); }
 .sh-header__brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; padding: var(--space-2) 0; }
 .sh-header__brand:hover { color: var(--ink); }
@@ -118,7 +118,7 @@ a:hover { color: var(--ink); }
 :root[data-theme='night'] .sh-grain { mix-blend-mode: soft-light; opacity: 0.3; }
 
 /* ---------- Page head: eyebrow, h1, badge, lead for inner pages ---------- */
-.sh-page-head { position: relative; overflow: hidden; padding: var(--space-16) 0 var(--space-12); border-bottom: 1px solid var(--rule); }
+.sh-page-head { position: relative; overflow: hidden; padding: var(--space-16) 0 var(--space-12); }
 .sh-page-head__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
 
 /* ---------- Forms ---------- */
@@ -158,8 +158,7 @@ a:hover { color: var(--ink); }
 .sh-book__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: auto; padding-top: var(--space-2); }
 
 /* ---------- NoteList: essays, hairlines between ---------- */
-.sh-notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.sh-notes__item { border-bottom: 1px solid var(--rule); }
+.sh-notes { list-style: none; margin: 0; padding: 0; }
 .sh-notes__link { display: grid; gap: var(--space-1); padding: var(--space-6) 0; color: inherit; text-decoration: none; }
 .sh-notes__link:hover .sh-notes__title { color: var(--heart-ink); }
 .sh-notes__date { font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
@@ -173,11 +172,11 @@ a:hover { color: var(--ink); }
 .sh-quote figcaption strong { display: block; font-size: 15px; color: var(--ink); }
 
 /* ---------- Status row: one quiet line for a craft without a card ---------- */
-.sh-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-soft); }
+.sh-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-8); font-size: 15px; color: var(--ink-soft); }
 .sh-status-row .sh-card__tile { width: 32px; height: 32px; }
 
 /* ---------- Language block: the Spanish text beside the English ---------- */
-.sh-lang { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--rule); max-width: var(--measure); }
+.sh-lang { margin-top: var(--space-6); max-width: var(--measure); }
 .sh-lang p { margin: var(--space-2) 0 0; color: var(--ink-soft); }
 
 /* ---------- Prose: legal pages, the logo essay, about ---------- */
@@ -205,7 +204,7 @@ a:hover { color: var(--ink); }
 .sh-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font-size: 15px; }
 .sh-footer a { text-decoration: none; }
 .sh-footer a:hover { text-decoration: underline; color: var(--heart); }
-.sh-footer__base { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid color-mix(in srgb, var(--on-deep) 25%, transparent); font-size: 13px; }
+.sh-footer__base { margin-top: var(--space-12); font-size: 13px; }
 
 /* ---------- NetworkGrid: the fields of the professionals Antonio trusts ---------- */
 .sh-network { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
@@ -235,7 +234,7 @@ a:hover { color: var(--ink); }
 .sh-thanks__mark line { stroke: var(--heart); }
 .sh-thanks__sign { margin: var(--space-6) 0 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
 .sh-thanks__actions { margin-top: var(--space-8); }
-.sh-thanks__es { margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.sh-thanks__es { margin-top: var(--space-12); }
 .sh-thanks__es p { margin: var(--space-2) 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .sh-thanks__mark polygon, .sh-thanks__mark line { stroke-dasharray: 1; animation: sh-draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) both; }
@@ -292,8 +291,8 @@ a:hover { color: var(--ink); }
 .sh-facts li::before { content: ''; flex: none; width: 10px; height: 2px; background: var(--heart); transform: translateY(-4px); }
 
 /* A work: picture and words side by side, alternating; one per game or tool. */
-.sh-work { display: grid; gap: var(--space-6); align-items: start; padding: var(--space-12) 0; border-top: 1px solid var(--rule); }
-.sh-work:first-of-type { border-top: 0; padding-top: 0; }
+.sh-work { display: grid; gap: var(--space-6); align-items: start; padding: var(--space-12) 0; }
+.sh-work:first-of-type { padding-top: 0; }
 .sh-work__media { display: grid; gap: var(--space-3); }
 .sh-work__media .sh-shot:first-child { aspect-ratio: 16 / 10; }
 .sh-work__thumbs { align-items: start; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -314,18 +313,25 @@ a:hover { color: var(--ink); }
   .sh-work--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 
-/* The index: the home page's table of everything, one big row per line of work. */
-.sh-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.sh-index__row { border-bottom: 1px solid var(--rule); }
-.sh-index__link { display: grid; gap: var(--space-2) var(--space-6); grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: var(--space-6) 0; color: var(--ink); text-decoration: none; }
-.sh-index__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 5vw, 3.25rem); line-height: 1; letter-spacing: -0.025em; transition: color 180ms ease; }
-.sh-index__link:hover .sh-index__name { color: var(--heart-ink); }
-.sh-index__link:hover { color: var(--ink); }
-.sh-index__what { grid-column: 1 / -1; max-width: var(--measure); color: var(--ink-soft); font-size: 15px; }
-.sh-index__status { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heart-ink); white-space: nowrap; }
+/* The index: the home page's table of everything. One row per line of work, every row the same
+   shape: icon, name, what it is, status. A row with a page is a link; a row without one is not. */
+.sh-index { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.sh-index__row { background: var(--card); border-radius: var(--radius-md); }
+.sh-index__item { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; padding: var(--space-4) var(--space-6); color: var(--ink); text-decoration: none; }
+a.sh-index__item:hover { color: var(--ink); }
+a.sh-index__item:hover .sh-index__name { color: var(--heart-ink); }
+.sh-index__item .sh-card__tile { width: 40px; height: 40px; }
+.sh-index__name { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; transition: color 180ms ease; }
+.sh-index__arrow { display: inline-block; margin-left: var(--space-2); color: var(--ink-muted); font-family: var(--font-text); font-weight: 600; }
+.sh-index__what { grid-column: 2 / -1; max-width: var(--measure); margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+.sh-index__status { justify-self: end; }
 @media (min-width: 900px) {
-  .sh-index__link { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 11rem; }
-  .sh-index__status { text-align: right; }
+  .sh-index__item { grid-template-columns: 40px 200px minmax(0, 1fr) 190px; gap: var(--space-6); }
   .sh-index__what { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .sh-index__name { transition: none; } }
+
+/* Points: numbered, hairline-topped, four across on desktop. */
+.sh-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.sh-points__num { display: block; margin-bottom: var(--space-3); font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; color: var(--heart); }
+.sh-points__item p { margin: var(--space-2) 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
