@@ -2,6 +2,10 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.1.2] - 2026-12-26
+
+- Link Sky First Oil Painting at its canonical address, https://sfop.stronghandssoftheart.com (the wet-on-wet-studio address redirects there), on Tools, Home and in `/llms.txt`.
+
 ## [3.1.1] - 2026-12-26
 
 - Link Sky First Oil Painting at its own address, https://wet-on-wet-studio.stronghandssoftheart.com (was wet-on-wet-studio.vercel.app), on Tools and in `/llms.txt`.
