@@ -16,7 +16,8 @@
       "permanent": true
     },
     { "source": "/what-we-do", "destination": "/#what-i-make", "permanent": true },
-    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true }
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/notes", "destination": "https://notes.antoniwan.online", "permanent": false }
   ],
   "headers": [
     { "source": "/", "headers": [{ "key": "Vary", "value": "Accept" }] },

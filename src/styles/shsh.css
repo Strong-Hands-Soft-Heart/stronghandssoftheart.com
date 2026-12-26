@@ -260,3 +260,72 @@ a:hover { color: var(--ink); }
 }
 @keyframes sh-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sh-btn, .sh-card, .sh-book, .sh-header__nav a, .sh-input, .sh-notes__title { transition: none; } }
+
+/* ---------- Studio (December 2026): the games and tools, shown with their own pictures ----------
+   Pictures are frames and screenshots of the work itself, framed by a rule, never a shadow. */
+.sh-shot { margin: 0; border: 1px solid var(--rule); border-radius: var(--radius-md); overflow: hidden; background: var(--paper-2); }
+.sh-shot img { width: 100%; height: 100%; object-fit: cover; }
+/* A picture whose shape matters (a window, a phone) keeps its own proportions. */
+.sh-work__media .sh-shot--contain, .sh-shots .sh-shot--contain { aspect-ratio: auto; align-self: start; }
+.sh-shot--contain img { height: auto; object-fit: contain; }
+.sh-shot--video video { display: block; width: 100%; height: auto; background: var(--deep); }
+.sh-deep .sh-shot { border-color: color-mix(in srgb, var(--on-deep) 24%, transparent); }
+.sh-shots { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: var(--space-6); }
+.sh-shots .sh-shot { aspect-ratio: 16 / 9; }
+
+/* The showcase: the one product people use today, on the deep surface, its picture full width. */
+.sh-showcase { position: relative; overflow: hidden; padding: var(--space-16) 0; }
+.sh-showcase__grid { display: grid; gap: var(--space-8); align-items: center; }
+.sh-showcase__title { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: clamp(3rem, 10vw, 6.5rem); line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--on-deep); }
+.sh-showcase__title em { font-style: normal; color: var(--heart); }
+.sh-showcase__lead { max-width: var(--measure); margin: var(--space-6) 0 0; font-size: 20px; line-height: 1.55; color: var(--on-deep); text-wrap: pretty; }
+.sh-showcase__es { max-width: var(--measure); margin: var(--space-4) 0 0; font-size: 15px; line-height: 1.6; color: var(--on-deep); opacity: 0.85; }
+.sh-showcase__hero { aspect-ratio: 16 / 9; }
+@media (min-width: 960px) {
+  .sh-showcase { padding: var(--space-24) 0; }
+  .sh-showcase__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* Facts: short lines with a strawberry tick, no bullets. */
+.sh-facts { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-2); font-size: 15px; }
+.sh-facts li { display: flex; gap: var(--space-3); align-items: baseline; }
+.sh-facts li::before { content: ''; flex: none; width: 10px; height: 2px; background: var(--heart); transform: translateY(-4px); }
+
+/* A work: picture and words side by side, alternating; one per game or tool. */
+.sh-work { display: grid; gap: var(--space-6); align-items: start; padding: var(--space-12) 0; border-top: 1px solid var(--rule); }
+.sh-work:first-of-type { border-top: 0; padding-top: 0; }
+.sh-work__media { display: grid; gap: var(--space-3); }
+.sh-work__media .sh-shot:first-child { aspect-ratio: 16 / 10; }
+.sh-work__thumbs { align-items: start; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sh-work__thumbs .sh-shot { aspect-ratio: 16 / 10; }
+.sh-work__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sh-work__title { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.sh-work__meta { margin: var(--space-2) 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.sh-work__text { max-width: var(--measure); margin: var(--space-4) 0 0; color: var(--ink-soft); text-wrap: pretty; }
+.sh-work__text[lang='es'] { font-size: 15px; }
+.sh-work__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-6); }
+.sh-section--alt .sh-work__blank { background: var(--card); }
+/* No picture yet: the title, drawn large on paper-2, so the row keeps its shape without inventing art. */
+.sh-work__blank { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: var(--space-6); border: 1px dashed var(--rule); border-radius: var(--radius-md); background: var(--paper-2);
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.03em; color: var(--ink); text-align: center; }
+@media (min-width: 900px) {
+  .sh-work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); }
+  .sh-work--flip .sh-work__media { order: 2; }
+  .sh-work--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* The index: the home page's table of everything, one big row per line of work. */
+.sh-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.sh-index__row { border-bottom: 1px solid var(--rule); }
+.sh-index__link { display: grid; gap: var(--space-2) var(--space-6); grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: var(--space-6) 0; color: var(--ink); text-decoration: none; }
+.sh-index__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 5vw, 3.25rem); line-height: 1; letter-spacing: -0.025em; transition: color 180ms ease; }
+.sh-index__link:hover .sh-index__name { color: var(--heart-ink); }
+.sh-index__link:hover { color: var(--ink); }
+.sh-index__what { grid-column: 1 / -1; max-width: var(--measure); color: var(--ink-soft); font-size: 15px; }
+.sh-index__status { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heart-ink); white-space: nowrap; }
+@media (min-width: 900px) {
+  .sh-index__link { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 11rem; }
+  .sh-index__status { text-align: right; }
+  .sh-index__what { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .sh-index__name { transition: none; } }

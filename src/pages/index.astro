@@ -1,97 +1,114 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ground from '../components/Ground.astro';
 import Badge from '../components/Badge.astro';
 import BookCard from '../components/BookCard.astro';
 import Button from '../components/Button.astro';
-import CraftCard from '../components/CraftCard.astro';
 import Eyebrow from '../components/Eyebrow.astro';
+import Ground from '../components/Ground.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
-import NoteList from '../components/NoteList.astro';
 import NetworkGrid from '../components/NetworkGrid.astro';
+import Showcase from '../components/Showcase.astro';
 import SignupForm from '../components/SignupForm.astro';
+import WorkRow from '../components/WorkRow.astro';
 import { books } from '../data/books';
 import { crafts, music } from '../data/crafts';
+import { STORES, upcoming } from '../data/games';
 import { network, networkLead, networkRule } from '../data/network';
-import { latestNotes } from '../utils/notes';
+import { tools } from '../data/tools';
 
-const notes = await latestNotes(3);
+const featuredTools = tools.filter((tool) => tool.slug === 'sky-first' || tool.slug === 'fermata');
 ---
 
 <Base>
   <Hero
     eyebrow="Strong Hands, Soft Heart LLC"
-    title="Soap, books and software."
+    title="Games, tools and books."
     emphasis="Made in Florida."
+    lead="I'm Antonio Rodríguez Martínez, and this is my company. I make games you can play, tools you can use for free, picture books for kids, and soap."
   >
-    <Button href="#updates" cta="get-soap-updates">
-      Get Soap Updates
+    <Button href="https://uplifttowergame.com/play/" arrow cta="hero-play-uplift">
+      Play Uplift
     </Button>
-    <Button variant="outline" href="/consulting#contact" cta="tell-me-hero">
-      Tell Me What You Need
+    <Button variant="outline" href="#everything" cta="hero-everything">
+      See Everything
     </Button>
   </Hero>
 
-  <section class="sh-section sh-section--alt" id="what-i-make">
-    <div class="sh-container">
-      <div class="sh-section__head sh-reveal">
-        <Eyebrow>What I Make</Eyebrow>
-        <h2 class="sh-h2">What Is Ready and What Is Not</h2>
-      </div>
-      <div class="sh-grid sh-grid--4">
-        {crafts.map((craft) => (
-          <CraftCard
-            icon={craft.icon}
-            title={craft.title}
-            badge={craft.status}
-            linkLabel={craft.linkLabel}
-            href={craft.href}
-          >
-            {craft.body}
-          </CraftCard>
-        ))}
-      </div>
-      <p class="sh-status-row">
-        <span class="sh-card__tile">
-          <Icon name={music.icon} size={18} />
-        </span>
-        <strong style="color:var(--ink)">{music.title}</strong>
-        <Badge tone="quiet">{music.status}</Badge>
-        <span>{music.body}</span>
-      </p>
-    </div>
-  </section>
+  <Showcase />
 
-  <section class="sh-section" id="network">
+  <section class="sh-section" id="games">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
-        <Eyebrow>The Network</Eyebrow>
-        <h2 class="sh-h2">Professionals I Trust</h2>
-        <p class="sh-section__lead">{networkLead}</p>
+        <Eyebrow>Next Games</Eyebrow>
+        <h2 class="sh-h2">Two Games on the Way</h2>
+        <p class="sh-section__lead">{STORES}</p>
       </div>
-      <NetworkGrid fields={network} />
-      <p class="sh-network__rule">{networkRule}</p>
+      {upcoming.map((game, index) => (
+        <WorkRow
+          id={game.slug}
+          title={game.title}
+          status={game.status}
+          meta={game.where}
+          summary={game.summary}
+          summaryEs={game.summaryEs}
+          facts={game.facts}
+          shots={game.shots}
+          flip={index % 2 === 1}
+        >
+          {game.href && (
+            <Button variant="outline" href={game.href} arrow cta={`game-${game.slug}`}>
+              {game.linkLabel}
+            </Button>
+          )}
+        </WorkRow>
+      ))}
       <div class="sh-hero__actions">
-        <Button variant="outline" href="/consulting#contact" cta="tell-me-network">
-          Tell Me What You Need
+        <Button variant="quiet" href="/games" cta="home-all-games">
+          All Games
         </Button>
       </div>
     </div>
   </section>
 
-  <section class="sh-section sh-deep sh-ground-host" id="updates">
-    <Ground variant="deep" />
+  <section class="sh-section sh-section--alt" id="tools">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
-        <Eyebrow>Soap Updates</Eyebrow>
-        <h2 class="sh-h2">Hear When the First Bars Are Ready</h2>
+        <Eyebrow>Tools</Eyebrow>
+        <h2 class="sh-h2">Free Tools, and One on the Way</h2>
         <p class="sh-section__lead">
-          The first bars of cold-process soap are planned for late 2026. Leave your email and I will
-          write when they are for sale.
+          Things I built because I needed them. The free ones are open source, under the MIT
+          license.
         </p>
       </div>
-      <SignupForm topic="Soap and launch updates" />
+      {featuredTools.map((tool, index) => (
+        <WorkRow
+          id={tool.slug}
+          title={tool.title}
+          status={tool.status}
+          meta={tool.meta}
+          summary={tool.summary}
+          summaryEs={tool.summaryEs}
+          shots={tool.shots}
+          flip={index % 2 === 1}
+        >
+          {tool.href && (
+            <Button variant="outline" href={tool.href} arrow cta={`tool-${tool.slug}`}>
+              {tool.linkLabel}
+            </Button>
+          )}
+          {tool.source && (
+            <Button variant="quiet" href={tool.source} arrow cta={`tool-source-${tool.slug}`}>
+              Source
+            </Button>
+          )}
+        </WorkRow>
+      ))}
+      <div class="sh-hero__actions">
+        <Button variant="quiet" href="/tools" cta="home-all-tools">
+          All Tools
+        </Button>
+      </div>
     </div>
   </section>
 
@@ -113,22 +130,68 @@ const notes = await latestNotes(3);
     </div>
   </section>
 
-  <section class="sh-section sh-section--alt" id="notes">
+  <section class="sh-section sh-section--alt" id="everything">
     <div class="sh-container">
       <div class="sh-section__head sh-reveal">
-        <Eyebrow>The Founder Writes</Eyebrow>
-        <h2 class="sh-h2">Notes, by Antonio</h2>
-        <p class="sh-section__lead">
-          Notes is my own writing, separate from the company: fatherhood, philosophy, culture and
-          work. The latest essays:
-        </p>
+        <Eyebrow>What I Make</Eyebrow>
+        <h2 class="sh-h2">What Is Ready and What Is Not</h2>
       </div>
-      {notes.length > 0 && <NoteList notes={notes} />}
+      <ul class="sh-index">
+        {crafts.map((craft) => (
+          <li class="sh-index__row">
+            <a
+              class="sh-index__link"
+              href={craft.href}
+              data-umami-event="cta"
+              data-umami-event-label={`index-${craft.title.toLowerCase()}`}
+            >
+              <span class="sh-index__name">{craft.title}</span>
+              <span class="sh-index__what">{craft.body}</span>
+              <span class="sh-index__status">{craft.status}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="sh-status-row">
+        <span class="sh-card__tile">
+          <Icon name={music.icon} size={18} />
+        </span>
+        <strong style="color:var(--ink)">{music.title}</strong>
+        <Badge tone="quiet">{music.status}</Badge>
+        <span>{music.body}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sh-section" id="network">
+    <div class="sh-container">
+      <div class="sh-section__head sh-reveal">
+        <Eyebrow>Consulting and the Network</Eyebrow>
+        <h2 class="sh-h2">Professionals I Trust</h2>
+        <p class="sh-section__lead">{networkLead}</p>
+      </div>
+      <NetworkGrid fields={network} />
+      <p class="sh-network__rule">{networkRule}</p>
       <div class="sh-hero__actions">
-        <Button variant="outline" href="/notes" cta="more-from-notes">
-          More from Notes
+        <Button variant="outline" href="/consulting#contact" cta="tell-me-network">
+          Tell Me What You Need
         </Button>
       </div>
+    </div>
+  </section>
+
+  <section class="sh-section sh-deep sh-ground-host" id="updates">
+    <Ground variant="deep" />
+    <div class="sh-container">
+      <div class="sh-section__head sh-reveal">
+        <Eyebrow>Soap Updates</Eyebrow>
+        <h2 class="sh-h2">Hear When the First Bars Are Ready</h2>
+        <p class="sh-section__lead">
+          The first bars of cold-process soap are planned for early 2027. Leave your email and I
+          will write when they are for sale.
+        </p>
+      </div>
+      <SignupForm topic="Soap and launch updates" />
     </div>
   </section>
 </Base>

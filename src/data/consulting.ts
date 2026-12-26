@@ -108,9 +108,9 @@ export const selectedWork = [
     body: 'A multilingual site for an immigration attorney, designed in Figma and built on a customized WordPress theme.',
   },
   {
-    title: 'Notes',
-    href: 'https://notes.antoniwan.online',
-    body: 'An Astro site I built and run: about 130 essays and recipes, with an llms.txt and a markdown copy of every post.',
+    title: 'Uplift',
+    href: 'https://uplifttowergame.com',
+    body: 'A tower-building game I built and run: it plays in the browser, in nine languages, with a site and patch notes of its own.',
   },
   {
     title: 'GitHub',

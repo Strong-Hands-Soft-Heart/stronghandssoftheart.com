@@ -2,6 +2,18 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-26
+
+- Rebuild the site around what SH&SH makes and publishes now: games, free tools, books, soap and consulting. The navigation is Games, Tools, Books, Soap, Consulting, About.
+- New home page: Uplift leads on the deep surface with its own pictures, then the two games on the way, the tools, the books, a table of everything with its status, the network, and the soap sign-up.
+- Add a Games page: Uplift (free to play in the browser while in playtest), and Cute Dragons X and Rescue Copter X, in progress for the App Store, Steam and itch.io, with no release date yet.
+- Add a Tools page: Sky First Oil Painting, Keys Wizard and Peak Hold (free, open source, MIT), Fermata (coming to the Mac, no date yet), and Jam Buddy X (a drummer that follows along; screenshots and a 20-second muted clip only, not available yet).
+- Screenshots of Fermata (from its snapshot tests), Rescue Copter X (captured in the game) and Jam Buddy X (from its demos). `WorkRow` can show a short video that plays only when pressed.
+- Pictures on both pages are frames and screenshots of the games and tools themselves. New components: `Shot`, `WorkRow`, `Showcase`; new styles for the showcase, work rows, facts and the index; three Lucide icons (`gamepad-2`, `paintbrush`, `music`).
+- Remove Notes from the site: the page, the home section, the nav and footer links, and llms.txt. `/notes` redirects (temporarily) to notes.antoniwan.online. Consulting's selected work lists Uplift in its place.
+- Soap is now planned for early 2027 (was late 2026), on Home, Soap, Contact and llms.txt.
+- `/llms.txt` gains Games and Tools sections built from the same data as the pages.
+
 ## [2.8.2] - 2026-11-15
 
 - Send the site's uncaught script errors to Stats, shown in its Errors tab (Umami 3.5.0). Umami strips emails, tokens, and query strings from each report.

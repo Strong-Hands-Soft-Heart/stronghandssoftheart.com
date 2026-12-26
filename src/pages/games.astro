@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PageHead from '../components/PageHead.astro';
+import Showcase from '../components/Showcase.astro';
+import WorkRow from '../components/WorkRow.astro';
+import { STORES, upcoming } from '../data/games';
+---
+
+<Base
+  title="Games"
+  description="Games by Strong Hands, Soft Heart: Uplift, a cozy tower-building game free to play in the browser, and Cute Dragons X and Rescue Copter X, in progress for the App Store, Steam and itch.io."
+>
+  <PageHead
+    eyebrow="Games"
+    title="Games I Make"
+    lead="One you can play today, in the browser, and two on the way."
+  >
+    <div class="sh-lang" lang="es">
+      <p>Uno que puedes jugar hoy en el navegador, y dos en camino.</p>
+    </div>
+  </PageHead>
+
+  <Showcase eyebrow="Play It Now" />
+
+  <section class="sh-section" id="next">
+    <div class="sh-container">
+      <div class="sh-section__head sh-reveal">
+        <Eyebrow>In Progress</Eyebrow>
+        <h2 class="sh-h2">Next Games</h2>
+        <p class="sh-section__lead">{STORES}</p>
+      </div>
+      {upcoming.map((game, index) => (
+        <WorkRow
+          id={game.slug}
+          title={game.title}
+          status={game.status}
+          meta={game.where}
+          summary={game.summary}
+          summaryEs={game.summaryEs}
+          facts={game.facts}
+          shots={game.shots}
+          flip={index % 2 === 1}
+        >
+          {game.href && (
+            <Button variant="outline" href={game.href} arrow cta={`game-${game.slug}`}>
+              {game.linkLabel}
+            </Button>
+          )}
+        </WorkRow>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,7 +1,7 @@
 ---
 import Mark from './Mark.astro';
 import Wordmark from './Wordmark.astro';
-import { NOTES_URL, SITE } from '../config/site';
+import { SITE } from '../config/site';
 
 /** The deep surface: who makes this, where, and every page. */
 const year = new Date().getFullYear();
@@ -28,10 +28,16 @@ const year = new Date().getFullYear();
         <h2 class="sh-footer__heading">What I Make</h2>
         <ul>
           <li>
-            <a href="/soap">Soap</a>
+            <a href="/games">Games</a>
+          </li>
+          <li>
+            <a href="/tools">Tools</a>
           </li>
           <li>
             <a href="/books">Books</a>
+          </li>
+          <li>
+            <a href="/soap">Soap</a>
           </li>
           <li>
             <a href="/consulting">Consulting</a>
@@ -58,9 +64,6 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="sh-footer__heading">Elsewhere</h2>
         <ul>
-          <li>
-            <a href={NOTES_URL}>Notes</a>
-          </li>
           <li>
             <a href={SITE.founderUrl}>antoniwan.online</a>
           </li>
