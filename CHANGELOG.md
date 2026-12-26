@@ -2,6 +2,10 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.1.1] - 2026-12-26
+
+- Link Sky First Oil Painting at its own address, https://wet-on-wet-studio.stronghandssoftheart.com (was wet-on-wet-studio.vercel.app), on Tools and in `/llms.txt`.
+
 ## [3.1.0] - 2026-12-26
 
 - Rebuild the home page's "What I make" table: every row has the same shape (icon, name, what it is, status badge), with aligned columns, and only rows with a page are links. Music is now a full row instead of a footnote.
