@@ -181,7 +181,7 @@ export const upcoming: Game[] = [
       src: '/media/chronicle-of-remembrance.mp4',
       poster: '/media/chronicle-of-remembrance-poster.jpg',
       label:
-        'Chronicle of Remembrance: night in the Old Wood; the camera finds a lone campfire through the fog, then the Champion by the fire, a close look at his face, and the moment he hears a howl. 25 seconds, no sound.',
+        'Chronicle of Remembrance trailer: a lone campfire found through the fog at night, a camp in amber haze, choosing a man or a woman as your Champion, a fight among giant trees, then the Champion ringed by the dead in a cave, cutting through them with a spinning greatsword. 45 seconds, no sound.',
     },
     shots: [
       {

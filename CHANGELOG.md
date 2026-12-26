@@ -4,7 +4,7 @@ Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioni
 
 ## [3.1.3] - 2026-12-26
 
-- Replace the Chronicle of Remembrance clip with a night scene in the Old Wood (fog, a lone fire, the Champion, a howl), and its thumbnails with the cave horde and the golden-hour camp. Footage recorded on Razor from the game's own trailer takes.
+- Replace the Chronicle of Remembrance clip with a 45-second trailer cut from four new takes (night in the Old Wood, golden hour, choosing your Champion, the horde in the cave), and its thumbnails with the cave horde and the golden-hour camp. Footage recorded on Razor from the game's own trailer takes and New Game screen. The lead video now fills its frame.
 
 ## [3.1.2] - 2026-12-26
 
