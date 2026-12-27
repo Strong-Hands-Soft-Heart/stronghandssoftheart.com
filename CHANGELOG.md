@@ -4,7 +4,7 @@ Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioni
 
 ## [3.1.4] - 2026-12-26
 
-- Re-render the Chronicle of Remembrance trailer and stills offline with Godot's Movie Maker, so every frame is a real game frame; the old takes moved at about 5 to 10 frames a second.
+- Re-render the Chronicle of Remembrance trailer and stills offline with Godot's Movie Maker, so every frame is a real game frame; the old takes moved at about 5 to 10 frames a second. The cave is left out for now (23 s), and the cave thumbnail is now the New Game screen.
 
 ## [3.1.3] - 2026-12-26
 

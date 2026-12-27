@@ -11,7 +11,7 @@ import rcxTown from '../assets/games/rescue-copter-x-2.webp';
 import rcxWinch from '../assets/games/rescue-copter-x-3.webp';
 import corFight from '../assets/games/chronicle-fight.webp';
 import corGolden from '../assets/games/chronicle-golden.webp';
-import corHorde from '../assets/games/chronicle-horde.webp';
+import corNewGame from '../assets/games/chronicle-new-game.webp';
 import objectRoom from '../assets/games/object-room.webp';
 import objectBurning from '../assets/games/object-burning.webp';
 import objectNight from '../assets/games/object-night.webp';
@@ -181,12 +181,12 @@ export const upcoming: Game[] = [
       src: '/media/chronicle-of-remembrance.mp4',
       poster: '/media/chronicle-of-remembrance-poster.jpg',
       label:
-        'Chronicle of Remembrance trailer: a lone fire found through the night fog, the New Game choice of Champion, golden hour in the Old Wood, a greatsword fight, then the Champion swarmed by the dead in a cave until "Taken by the dead". 35 seconds, no sound.',
+        'Chronicle of Remembrance trailer: a lone fire found through the night fog, the New Game choice of Champion, golden hour in the Old Wood, then a greatsword fight among the giant trees. 23 seconds, no sound.',
     },
     shots: [
       {
-        src: corHorde,
-        alt: "Chronicle of Remembrance: the Champion's greatsword spinning through a crowd of the dead in a dark cave, damage numbers flying.",
+        src: corNewGame,
+        alt: 'Chronicle of Remembrance: the "Your Champion" menu, male or female, over the Champion at a campfire in the misty forest.',
       },
       {
         src: corGolden,
