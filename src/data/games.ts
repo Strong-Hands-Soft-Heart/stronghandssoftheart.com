@@ -181,7 +181,7 @@ export const upcoming: Game[] = [
       src: '/media/chronicle-of-remembrance.mp4',
       poster: '/media/chronicle-of-remembrance-poster.jpg',
       label:
-        'Chronicle of Remembrance trailer: a lone fire found through the night fog, the New Game choice of Champion, golden hour in the Old Wood, then a greatsword fight among the giant trees. 23 seconds, no sound.',
+        'Chronicle of Remembrance trailer: a lone fire found through the night fog, the New Game choice of Champion, golden hour in the Old Wood, a greatsword fight, then the Champion swarmed by the dead in a dusky cave until "Taken by the dead". 36 seconds, no sound.',
     },
     shots: [
       {

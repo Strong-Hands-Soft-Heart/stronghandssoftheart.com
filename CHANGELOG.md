@@ -2,6 +2,10 @@
 
 Notable changes to stronghandssoftheart.com. The project uses [Semantic Versioning](https://semver.org/).
 
+## [3.1.5] - 2026-12-27
+
+- Put the cave back in the Chronicle of Remembrance trailer, re-rendered with the game's new cave lighting; the trailer ends on the horde again (36 s).
+
 ## [3.1.4] - 2026-12-26
 
 - Re-render the Chronicle of Remembrance trailer and stills offline with Godot's Movie Maker, so every frame is a real game frame; the old takes moved at about 5 to 10 frames a second. The cave is left out for now (23 s), and the cave thumbnail is now the New Game screen.
